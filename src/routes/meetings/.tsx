@@ -1,16 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { getAuthUser } from "~/lib/auth";
 import { sql } from "~/db";
+import { Nav } from "~/components/Nav";
 
 const getMeeting = createServerFn({ method: "GET" })
   .validator((d: { id: string }) => d)
   .handler(async ({ data }) => {
+    const user = await getAuthUser();
+    if (!user) throw new Error("Unauthorized");
+
     const client = sql();
     const rows = await client`
       select id, user_id, title, date, duration_minutes, participants, minutes, action_items, status, created_at, updated_at
       from meetings
-      where id = ${data.id}
+      where id = ${data.id} and user_id = ${user.id}
     `;
 
     if (rows.length === 0) {
@@ -88,7 +93,6 @@ function MeetingDetail() {
 
   const copyToClipboard = async () => {
     try {
-      // Format minutes nicely for clipboard
       const text = [
         `Meeting Minutes: ${meeting.title}`,
         `Date: ${meeting.date ? new Date(meeting.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "N/A"}`,
@@ -103,7 +107,6 @@ function MeetingDetail() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback for older browsers
       const textarea = document.createElement("textarea");
       textarea.value = meeting.minutes ?? "";
       document.body.appendChild(textarea);
@@ -117,7 +120,6 @@ function MeetingDetail() {
 
   return (
     <div className="min-h-dvh bg-gray-50/50 dark:bg-gray-950">
-      {/* Navigation */}
       <Nav />
 
       <main className="mx-auto max-w-4xl px-6 pt-28 pb-16">
@@ -353,38 +355,5 @@ function MeetingDetail() {
         )}
       </main>
     </div>
-  );
-}
-
-/* ─── Navigation ─────────────────────────────────── */
-
-function Nav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-            D
-          </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
-            Docket
-          </span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/meetings/new"
-            className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
-          >
-            New Meeting
-          </Link>
-        </div>
-      </div>
-    </header>
   );
 }

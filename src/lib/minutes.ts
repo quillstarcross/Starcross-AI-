@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getAuthUser } from "~/lib/auth";
 import { sql } from "~/db";
-
-const DEMO_USER_ID = "00000000-0000-0000-0000-000000000001";
 
 function generateMockMinutes(
   title: string,
@@ -90,6 +89,9 @@ export const generateMinutes = createServerFn({ method: "POST" })
     if (!title) return { error: "Title is required" };
     if (!transcript_text) return { error: "Transcript text is required" };
 
+    const user = await getAuthUser();
+    if (!user) return { error: "You must be signed in to create meetings" };
+
     const { minutes, actionItems } = generateMockMinutes(title, transcript_text);
 
     const namePattern = /\b([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)\b/g;
@@ -100,7 +102,7 @@ export const generateMinutes = createServerFn({ method: "POST" })
     const client = sql();
     const result = await client`
       insert into meetings (user_id, title, date, transcript_text, minutes, action_items, participants, status)
-      values (${DEMO_USER_ID}, ${title}, ${new Date().toISOString()}, ${transcript_text}, ${minutes}, ${JSON.stringify(actionItems)}, ${JSON.stringify(participants)}, 'completed')
+      values (${user.id}, ${title}, ${new Date().toISOString()}, ${transcript_text}, ${minutes}, ${JSON.stringify(actionItems)}, ${JSON.stringify(participants)}, 'completed')
       returning id, created_at
     `;
 

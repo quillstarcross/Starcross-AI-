@@ -1,15 +1,18 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { getAuthUser } from "~/lib/auth";
 import { sql } from "~/db";
-
-const DEMO_USER_ID = "00000000-0000-0000-0000-000000000001";
+import { Nav } from "~/components/Nav";
 
 const getMeetings = createServerFn().handler(async () => {
+  const user = await getAuthUser();
+  if (!user) throw new Error("Unauthorized");
+
   const client = sql();
   const rows = await client`
     select id, title, date, status, action_items, created_at
     from meetings
-    where user_id = ${DEMO_USER_ID}
+    where user_id = ${user.id}
     order by date desc nulls last, created_at desc
   `;
   return rows.map((r) => ({
@@ -24,7 +27,13 @@ const getMeetings = createServerFn().handler(async () => {
 
 export const Route = createFileRoute("/dashboard")({
   component: Dashboard,
-  loader: async () => getMeetings(),
+  loader: async () => {
+    try {
+      return await getMeetings();
+    } catch {
+      throw redirect({ to: "/login" });
+    }
+  },
 });
 
 function Dashboard() {
@@ -32,7 +41,6 @@ function Dashboard() {
 
   return (
     <div className="min-h-dvh bg-gray-50/50 dark:bg-gray-950">
-      {/* Navigation */}
       <Nav />
 
       <main className="mx-auto max-w-5xl px-6 pt-28 pb-16">
@@ -169,38 +177,5 @@ function Dashboard() {
         )}
       </main>
     </div>
-  );
-}
-
-/* ─── Navigation ─────────────────────────────────── */
-
-function Nav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-            D
-          </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
-            Docket
-          </span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-indigo-600 dark:text-indigo-400"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/meetings/new"
-            className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
-          >
-            New Meeting
-          </Link>
-        </div>
-      </div>
-    </header>
   );
 }

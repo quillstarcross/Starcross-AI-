@@ -1,8 +1,44 @@
 import { jsx, jsxs } from "react/jsx-runtime";
-import { createRootRoute, Outlet, HeadContent, Scripts, createFileRoute, lazyRouteComponent, createRouter } from "@tanstack/react-router";
+import { createRootRoute, Outlet, HeadContent, Scripts, createFileRoute, lazyRouteComponent, redirect, createRouter } from "@tanstack/react-router";
+import { useState, useEffect, createContext, useContext } from "react";
 import { T as TSS_SERVER_FUNCTION, g as getServerFnById, c as createServerFn } from "../server.js";
-const appCss = "/assets/app-DQYZ79ks.css";
-const Route$3 = createRootRoute({
+const AuthContext = createContext({
+  user: null,
+  loading: true,
+  logout: async () => {
+  },
+  refresh: async () => {
+  }
+});
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const refresh = async () => {
+    try {
+      const res = await fetch("/api/auth/me");
+      const data = await res.json();
+      setUser(data.user);
+    } catch {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    window.location.href = "/";
+  };
+  useEffect(() => {
+    refresh();
+  }, []);
+  return /* @__PURE__ */ jsx(AuthContext.Provider, { value: { user, loading, logout, refresh }, children });
+}
+function useAuth() {
+  return useContext(AuthContext);
+}
+const appCss = "/assets/app-H-nG0-yt.css";
+const Route$5 = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -44,7 +80,7 @@ const Route$3 = createRootRoute({
   component: RootComponent
 });
 function RootComponent() {
-  return /* @__PURE__ */ jsx(RootDocument, { children: /* @__PURE__ */ jsx(Outlet, {}) });
+  return /* @__PURE__ */ jsx(RootDocument, { children: /* @__PURE__ */ jsx(AuthProvider, { children: /* @__PURE__ */ jsx(Outlet, {}) }) });
 }
 function RootDocument({ children }) {
   return /* @__PURE__ */ jsxs("html", { lang: "en", className: "scroll-smooth", children: [
@@ -55,6 +91,14 @@ function RootDocument({ children }) {
     ] })
   ] });
 }
+const $$splitComponentImporter$4 = () => import("./signup-DPbpmwMO.js");
+const Route$4 = createFileRoute("/signup")({
+  component: lazyRouteComponent($$splitComponentImporter$4, "component")
+});
+const $$splitComponentImporter$3 = () => import("./login-Bmw3fB-v.js");
+const Route$3 = createFileRoute("/login")({
+  component: lazyRouteComponent($$splitComponentImporter$3, "component")
+});
 var createSsrRpc = (functionId) => {
   const url = "/_serverFn/" + functionId;
   const serverFnMeta = { id: functionId };
@@ -67,41 +111,61 @@ var createSsrRpc = (functionId) => {
     [TSS_SERVER_FUNCTION]: true
   });
 };
-const $$splitComponentImporter$2 = () => import("./dashboard-CziokQLF.js");
+const $$splitComponentImporter$2 = () => import("./dashboard-Dhh-KQqx.js");
 const getMeetings = createServerFn().handler(createSsrRpc("3e636e8956deab333fab4f66dc57b299c4f6d51a102ddb6522871b940d423636"));
 const Route$2 = createFileRoute("/dashboard")({
   component: lazyRouteComponent($$splitComponentImporter$2, "component"),
-  loader: async () => getMeetings()
+  loader: async () => {
+    try {
+      return await getMeetings();
+    } catch {
+      throw redirect({
+        to: "/login"
+      });
+    }
+  }
 });
-const $$splitComponentImporter$1 = () => import("./index-2aOX4nYW.js");
+const $$splitComponentImporter$1 = () => import("./index-Cx28txnA.js");
 const Route$1 = createFileRoute("/")({
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./new-BRwMDhog.js");
+const $$splitComponentImporter = () => import("./new-BQCJsatF.js");
 const Route = createFileRoute("/meetings/new")({
   component: lazyRouteComponent($$splitComponentImporter, "component")
+});
+const SignupRoute = Route$4.update({
+  id: "/signup",
+  path: "/signup",
+  getParentRoute: () => Route$5
+});
+const LoginRoute = Route$3.update({
+  id: "/login",
+  path: "/login",
+  getParentRoute: () => Route$5
 });
 const DashboardRoute = Route$2.update({
   id: "/dashboard",
   path: "/dashboard",
-  getParentRoute: () => Route$3
+  getParentRoute: () => Route$5
 });
 const IndexRoute = Route$1.update({
   id: "/",
   path: "/",
-  getParentRoute: () => Route$3
+  getParentRoute: () => Route$5
 });
 const MeetingsNewRoute = Route.update({
   id: "/meetings/new",
   path: "/meetings/new",
-  getParentRoute: () => Route$3
+  getParentRoute: () => Route$5
 });
 const rootRouteChildren = {
   IndexRoute,
   DashboardRoute,
+  LoginRoute,
+  SignupRoute,
   MeetingsNewRoute
 };
-const routeTree = Route$3._addFileChildren(rootRouteChildren)._addFileTypes();
+const routeTree = Route$5._addFileChildren(rootRouteChildren)._addFileTypes();
 function getRouter() {
   return createRouter({
     routeTree,
@@ -117,5 +181,6 @@ const router = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProper
 export {
   Route$2 as R,
   createSsrRpc as c,
-  router as r
+  router as r,
+  useAuth as u
 };

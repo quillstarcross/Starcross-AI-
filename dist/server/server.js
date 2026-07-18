@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { H3Event, toResponse } from "h3-v2";
+import { H3Event, toResponse, clearSession as clearSession$1, deleteCookie as deleteCookie$1, parseCookies, getRequestHost as getRequestHost$1, getRequestIP as getRequestIP$1, getRequestProtocol as getRequestProtocol$1, getRequestURL, getSession as getSession$1, getValidatedQuery as getValidatedQuery$1, sealSession as sealSession$1, setCookie as setCookie$1, sanitizeStatusCode, sanitizeStatusMessage, unsealSession as unsealSession$1, updateSession as updateSession$1, useSession as useSession$1 } from "h3-v2";
 import { rootRouteId, parseRedirect, isRedirect, defaultSerovalPlugins, makeSerovalPlugin, createRawStreamRPCPlugin, invariant, isNotFound, getScriptPreloadAttrs, getStylesheetHref, resolveManifestCssLink, resolveManifestAssetLink, createSerializationAdapter, isResolvedRedirect, executeRewriteInput } from "@tanstack/router-core";
 import { toCrossJSONStream, fromJSON, toCrossJSONAsync } from "seroval";
 import { createMemoryHistory } from "@tanstack/history";
@@ -68,12 +68,111 @@ function getH3Event() {
   if (!event) throw new Error(`No StartEvent found in AsyncLocalStorage. Make sure you are using the function within the server runtime.`);
   return event.h3Event;
 }
+function getRequest() {
+  return getH3Event().req;
+}
+function getRequestHeaders() {
+  return getH3Event().req.headers;
+}
+function getRequestHeader(name) {
+  return getRequestHeaders().get(name) || void 0;
+}
+function getRequestIP(opts) {
+  return getRequestIP$1(getH3Event(), opts);
+}
+function getRequestHost(opts) {
+  return getRequestHost$1(getH3Event(), opts);
+}
+function getRequestUrl(opts) {
+  return getRequestURL(getH3Event(), opts);
+}
+function getRequestProtocol(opts) {
+  return getRequestProtocol$1(getH3Event(), opts);
+}
+function setResponseHeaders(headers) {
+  const event = getH3Event();
+  for (const [name, value] of Object.entries(headers)) event.res.headers.set(name, value);
+}
+function getResponseHeaders() {
+  return getH3Event().res.headers;
+}
+function getResponseHeader(name) {
+  return getH3Event().res.headers.get(name) || void 0;
+}
+function setResponseHeader(name, value) {
+  const event = getH3Event();
+  if (Array.isArray(value)) {
+    event.res.headers.delete(name);
+    for (const valueItem of value) event.res.headers.append(name, valueItem);
+  } else event.res.headers.set(name, value);
+}
+function removeResponseHeader(name) {
+  getH3Event().res.headers.delete(name);
+}
+function clearResponseHeaders(headerNames) {
+  const event = getH3Event();
+  if (headerNames && headerNames.length > 0) for (const name of headerNames) event.res.headers.delete(name);
+  else for (const name of event.res.headers.keys()) event.res.headers.delete(name);
+}
+function getResponseStatus() {
+  return getH3Event().res.status || 200;
+}
+function setResponseStatus(code, text) {
+  const event = getH3Event();
+  if (code) event.res.status = sanitizeStatusCode(code, event.res.status);
+  if (text) event.res.statusText = sanitizeStatusMessage(text);
+}
+function getCookies() {
+  const cookies = parseCookies(getH3Event());
+  const definedCookies = /* @__PURE__ */ Object.create(null);
+  for (const [name, value] of Object.entries(cookies)) if (value !== void 0) definedCookies[name] = value;
+  return definedCookies;
+}
+function getCookie(name) {
+  return getCookies()[name];
+}
+function setCookie(name, value, options) {
+  setCookie$1(getH3Event(), name, value, options);
+}
+function deleteCookie(name, options) {
+  deleteCookie$1(getH3Event(), name, options);
+}
+function getDefaultSessionConfig(config) {
+  return {
+    name: "start",
+    ...config
+  };
+}
+function useSession(config) {
+  return useSession$1(getH3Event(), getDefaultSessionConfig(config));
+}
+function getSession(config) {
+  return getSession$1(getH3Event(), getDefaultSessionConfig(config));
+}
+function updateSession(config, update) {
+  return updateSession$1(getH3Event(), getDefaultSessionConfig(config), update);
+}
+function sealSession(config) {
+  return sealSession$1(getH3Event(), getDefaultSessionConfig(config));
+}
+function unsealSession(config, sealed) {
+  return unsealSession$1(getH3Event(), getDefaultSessionConfig(config), sealed);
+}
+function clearSession(config) {
+  return clearSession$1(getH3Event(), {
+    name: "start",
+    ...config
+  });
+}
 function getResponse() {
   return getH3Event().res;
 }
+function getValidatedQuery(schema) {
+  return getValidatedQuery$1(getH3Event(), schema);
+}
 var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 async function getStartManifest(matchedRoutes) {
-  const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-CawgNYnu.js");
+  const { tsrStartManifest } = await import("./assets/_tanstack-start-manifest_v-BT_LSmly.js");
   const startManifest = tsrStartManifest();
   let routes = startManifest.routes;
   routes[rootRouteId];
@@ -95,15 +194,15 @@ async function getStartManifest(matchedRoutes) {
 const manifest = {
   "3e636e8956deab333fab4f66dc57b299c4f6d51a102ddb6522871b940d423636": {
     functionName: "getMeetings_createServerFn_handler",
-    importer: () => import("./assets/dashboard-DGOmxoZJ.js")
+    importer: () => import("./assets/dashboard-C1zZUfka.js")
   },
   "49a876b64236040b988cb5b51043ff198efa4eb5ea24e8d39fd1547a73f1297f": {
     functionName: "generateMinutes_createServerFn_handler",
-    importer: () => import("./assets/minutes-D2VC4J09.js")
+    importer: () => import("./assets/minutes-D_9BIWqx.js")
   },
   "4f4d334f790652fbb831a06f304e1ac455bb800265a36c241c8f0bd2da1eabdd": {
     functionName: "submitWaitlist_createServerFn_handler",
-    importer: () => import("./assets/waitlist-Dxg0XwbG.js")
+    importer: () => import("./assets/waitlist-BgKVIBFj.js")
   }
 };
 async function getServerFnById(id, access) {
@@ -1344,7 +1443,7 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
   const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-    import("./assets/router-BC7tbB_3.js").then((n) => n.r),
+    import("./assets/router-DGvdEtxf.js").then((n) => n.r),
     import("./assets/start-HYkvq4Ni.js"),
     import("./assets/empty-plugin-adapters-BFgPZ6_d.js")
   ]);
@@ -1713,9 +1812,41 @@ function createServerEntry(entry) {
 }
 const server = createServerEntry({ fetch });
 export {
+  setResponseHeader as A,
+  setResponseHeaders as B,
+  setResponseStatus as C,
+  unsealSession as D,
+  updateSession as E,
+  useSession as F,
+  HEADERS as H,
+  StartServer as S,
   TSS_SERVER_FUNCTION as T,
+  clearResponseHeaders as a,
+  clearSession as b,
   createServerFn as c,
   createServerEntry,
+  createStartHandler as d,
   server as default,
-  getServerFnById as g
+  defaultStreamHandler as e,
+  deleteCookie as f,
+  getServerFnById as g,
+  getCookie as h,
+  getCookies as i,
+  getRequest as j,
+  getRequestHeader as k,
+  getRequestHeaders as l,
+  getRequestHost as m,
+  getRequestIP as n,
+  getRequestProtocol as o,
+  getRequestUrl as p,
+  getResponse as q,
+  getResponseHeader as r,
+  getResponseHeaders as s,
+  getResponseStatus as t,
+  getSession as u,
+  getValidatedQuery as v,
+  removeResponseHeader as w,
+  requestHandler as x,
+  sealSession as y,
+  setCookie as z
 };

@@ -1,5 +1,6 @@
-import { c as createServerRpc, s as sql } from "./db-Dt2I6Gya.js";
+import { c as createServerRpc, s as sql } from "./db-CgjnchFn.js";
 import { c as createServerFn } from "../server.js";
+import { g as getAuthUser } from "./auth-Di8L4WeY.js";
 import "@neondatabase/serverless";
 import "node:async_hooks";
 import "h3-v2";
@@ -12,18 +13,21 @@ import "react";
 import "@tanstack/react-router";
 import "react/jsx-runtime";
 import "@tanstack/react-router/ssr/server";
-const DEMO_USER_ID = "00000000-0000-0000-0000-000000000001";
+import "jose";
+import "bcryptjs";
 const getMeetings_createServerFn_handler = createServerRpc({
   id: "3e636e8956deab333fab4f66dc57b299c4f6d51a102ddb6522871b940d423636",
   name: "getMeetings",
   filename: "src/routes/dashboard.tsx"
 }, (opts) => getMeetings.__executeServer(opts));
 const getMeetings = createServerFn().handler(getMeetings_createServerFn_handler, async () => {
+  const user = await getAuthUser();
+  if (!user) throw new Error("Unauthorized");
   const client = sql();
   const rows = await client`
     select id, title, date, status, action_items, created_at
     from meetings
-    where user_id = ${DEMO_USER_ID}
+    where user_id = ${user.id}
     order by date desc nulls last, created_at desc
   `;
   return rows.map((r) => ({

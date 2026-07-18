@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { submitWaitlist } from "~/lib/waitlist";
+import { useAuth } from "~/lib/auth-context";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -36,6 +37,8 @@ function Home() {
 /* ─── Navigation ─────────────────────────────────── */
 
 function Nav() {
+  const { user, loading } = useAuth();
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -66,26 +69,58 @@ function Nav() {
           >
             Pricing
           </a>
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/meetings/new"
-            className="rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md"
-          >
-            New Meeting
-          </Link>
+          {loading ? (
+            <div className="h-8 w-20 animate-pulse rounded-full bg-gray-200 dark:bg-gray-800" />
+          ) : user ? (
+            <>
+              <Link
+                to="/dashboard"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+              >
+                Dashboard
+              </Link>
+              <Link
+                to="/meetings/new"
+                className="rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md"
+              >
+                New Meeting
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/signup"
+                className="rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md"
+              >
+                Get started
+              </Link>
+            </>
+          )}
         </div>
         {/* Mobile menu */}
-        <Link
-          to="/dashboard"
-          className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden"
-        >
-          Dashboard
-        </Link>
+        {!loading && (
+          user ? (
+            <Link
+              to="/dashboard"
+              className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden"
+            >
+              Dashboard
+            </Link>
+          ) : (
+            <Link
+              to="/signup"
+              className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden"
+            >
+              Get started
+            </Link>
+          )
+        )}
       </div>
     </header>
   );

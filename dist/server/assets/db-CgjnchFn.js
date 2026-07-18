@@ -17,7 +17,12 @@ const sql = () => {
   }
   return neon(url);
 };
+const db = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+  __proto__: null,
+  sql
+}, Symbol.toStringTag, { value: "Module" }));
 export {
   createServerRpc as c,
+  db as d,
   sql as s
 };

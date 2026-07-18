@@ -1,5 +1,6 @@
-import { c as createServerRpc, s as sql } from "./db-Dt2I6Gya.js";
+import { c as createServerRpc, s as sql } from "./db-CgjnchFn.js";
 import { c as createServerFn } from "../server.js";
+import { g as getAuthUser } from "./auth-Di8L4WeY.js";
 import "@neondatabase/serverless";
 import "node:async_hooks";
 import "h3-v2";
@@ -12,7 +13,8 @@ import "react";
 import "@tanstack/react-router";
 import "react/jsx-runtime";
 import "@tanstack/react-router/ssr/server";
-const DEMO_USER_ID = "00000000-0000-0000-0000-000000000001";
+import "jose";
+import "bcryptjs";
 function generateMockMinutes(title, transcript) {
   const lines = transcript.split("\n").map((l) => l.trim()).filter(Boolean);
   const actionKeywords = /action|todo|will\s+|need\s+to|follow\s+up|responsible|assign|owner|next\s+step/i;
@@ -92,6 +94,10 @@ const generateMinutes = createServerFn({
   if (!transcript_text) return {
     error: "Transcript text is required"
   };
+  const user = await getAuthUser();
+  if (!user) return {
+    error: "You must be signed in to create meetings"
+  };
   const {
     minutes,
     actionItems
@@ -103,7 +109,7 @@ const generateMinutes = createServerFn({
   const client = sql();
   const result = await client`
       insert into meetings (user_id, title, date, transcript_text, minutes, action_items, participants, status)
-      values (${DEMO_USER_ID}, ${title}, ${(/* @__PURE__ */ new Date()).toISOString()}, ${transcript_text}, ${minutes}, ${JSON.stringify(actionItems)}, ${JSON.stringify(participants)}, 'completed')
+      values (${user.id}, ${title}, ${(/* @__PURE__ */ new Date()).toISOString()}, ${transcript_text}, ${minutes}, ${JSON.stringify(actionItems)}, ${JSON.stringify(participants)}, 'completed')
       returning id, created_at
     `;
   const meeting = result[0];

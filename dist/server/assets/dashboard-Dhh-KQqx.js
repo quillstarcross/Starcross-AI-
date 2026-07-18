@@ -1,6 +1,8 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
-import { R as Route } from "./router-BC7tbB_3.js";
+import { N as Nav } from "./Nav-D-bgOL9-.js";
+import { R as Route } from "./router-DGvdEtxf.js";
+import "react";
 import "../server.js";
 import "node:async_hooks";
 import "h3-v2";
@@ -9,7 +11,6 @@ import "seroval";
 import "@tanstack/history";
 import "@tanstack/router-core/ssr/client";
 import "@tanstack/router-core/ssr/server";
-import "react";
 import "@tanstack/react-router/ssr/server";
 function Dashboard() {
   const meetings = Route.useLoaderData();
@@ -57,18 +58,6 @@ function Dashboard() {
       ] }) }, meeting.id)) })
     ] })
   ] });
-}
-function Nav() {
-  return /* @__PURE__ */ jsx("header", { className: "fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-7xl items-center justify-between px-6 py-4", children: [
-    /* @__PURE__ */ jsxs(Link, { to: "/", className: "flex items-center gap-2", children: [
-      /* @__PURE__ */ jsx("div", { className: "flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white", children: "D" }),
-      /* @__PURE__ */ jsx("span", { className: "text-lg font-bold tracking-tight text-gray-900 dark:text-white", children: "Docket" })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-4", children: [
-      /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "text-sm font-medium text-indigo-600 dark:text-indigo-400", children: "Dashboard" }),
-      /* @__PURE__ */ jsx(Link, { to: "/meetings/new", className: "rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500", children: "New Meeting" })
-    ] })
-  ] }) });
 }
 export {
   Dashboard as component

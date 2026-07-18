@@ -1,8 +1,9 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { c as createSsrRpc } from "./router-BC7tbB_3.js";
+import { c as createSsrRpc } from "./router-DGvdEtxf.js";
 import { c as createServerFn } from "../server.js";
+import { N as Nav } from "./Nav-D-bgOL9-.js";
 import "node:async_hooks";
 import "h3-v2";
 import "@tanstack/router-core";
@@ -84,18 +85,6 @@ function NewMeeting() {
       ] })
     ] })
   ] });
-}
-function Nav() {
-  return /* @__PURE__ */ jsx("header", { className: "fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-7xl items-center justify-between px-6 py-4", children: [
-    /* @__PURE__ */ jsxs(Link, { to: "/", className: "flex items-center gap-2", children: [
-      /* @__PURE__ */ jsx("div", { className: "flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white", children: "D" }),
-      /* @__PURE__ */ jsx("span", { className: "text-lg font-bold tracking-tight text-gray-900 dark:text-white", children: "Docket" })
-    ] }),
-    /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-4", children: [
-      /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Dashboard" }),
-      /* @__PURE__ */ jsx(Link, { to: "/meetings/new", className: "rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500", children: "New Meeting" })
-    ] })
-  ] }) });
 }
 export {
   NewMeeting as component

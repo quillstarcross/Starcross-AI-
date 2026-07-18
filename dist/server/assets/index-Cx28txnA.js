@@ -1,7 +1,7 @@
-import { jsxs, jsx } from "react/jsx-runtime";
+import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { c as createSsrRpc } from "./router-BC7tbB_3.js";
+import { c as createSsrRpc, u as useAuth } from "./router-DGvdEtxf.js";
 import { c as createServerFn } from "../server.js";
 import "node:async_hooks";
 import "h3-v2";
@@ -26,6 +26,10 @@ function Home() {
   ] });
 }
 function Nav() {
+  const {
+    user,
+    loading
+  } = useAuth();
   return /* @__PURE__ */ jsx("header", { className: "fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80", children: /* @__PURE__ */ jsxs("div", { className: "mx-auto flex max-w-7xl items-center justify-between px-6 py-4", children: [
     /* @__PURE__ */ jsxs(Link, { to: "/", className: "flex items-center gap-2", children: [
       /* @__PURE__ */ jsx("div", { className: "flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white", children: "D" }),
@@ -35,10 +39,15 @@ function Nav() {
       /* @__PURE__ */ jsx("a", { href: "#how-it-works", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "How it works" }),
       /* @__PURE__ */ jsx("a", { href: "#features", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Features" }),
       /* @__PURE__ */ jsx("a", { href: "#pricing", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Pricing" }),
-      /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Dashboard" }),
-      /* @__PURE__ */ jsx(Link, { to: "/meetings/new", className: "rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md", children: "New Meeting" })
+      loading ? /* @__PURE__ */ jsx("div", { className: "h-8 w-20 animate-pulse rounded-full bg-gray-200 dark:bg-gray-800" }) : user ? /* @__PURE__ */ jsxs(Fragment, { children: [
+        /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Dashboard" }),
+        /* @__PURE__ */ jsx(Link, { to: "/meetings/new", className: "rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md", children: "New Meeting" })
+      ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+        /* @__PURE__ */ jsx(Link, { to: "/login", className: "text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white", children: "Sign in" }),
+        /* @__PURE__ */ jsx(Link, { to: "/signup", className: "rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500 hover:shadow-md", children: "Get started" })
+      ] })
     ] }),
-    /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden", children: "Dashboard" })
+    !loading && (user ? /* @__PURE__ */ jsx(Link, { to: "/dashboard", className: "rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden", children: "Dashboard" }) : /* @__PURE__ */ jsx(Link, { to: "/signup", className: "rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 sm:hidden", children: "Get started" }))
   ] }) });
 }
 function Hero() {

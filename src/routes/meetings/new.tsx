@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { generateMinutes } from "~/lib/minutes";
+import { Nav } from "~/components/Nav";
 
 export const Route = createFileRoute("/meetings/new")({
   component: NewMeeting,
@@ -37,7 +38,6 @@ function NewMeeting() {
 
   return (
     <div className="min-h-dvh bg-gray-50/50 dark:bg-gray-950">
-      {/* Navigation */}
       <Nav />
 
       <main className="mx-auto max-w-3xl px-6 pt-28 pb-16">
@@ -176,38 +176,5 @@ function NewMeeting() {
         </form>
       </main>
     </div>
-  );
-}
-
-/* ─── Navigation ─────────────────────────────────── */
-
-function Nav() {
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-lg dark:border-gray-800 dark:bg-gray-950/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
-            D
-          </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
-            Docket
-          </span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <Link
-            to="/dashboard"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
-          >
-            Dashboard
-          </Link>
-          <Link
-            to="/meetings/new"
-            className="rounded-full bg-indigo-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
-          >
-            New Meeting
-          </Link>
-        </div>
-      </div>
-    </header>
   );
 }

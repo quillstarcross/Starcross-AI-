@@ -37,7 +37,7 @@ function AuthProvider({ children }) {
 function useAuth() {
   return useContext(AuthContext);
 }
-const appCss = "/assets/app-H-nG0-yt.css";
+const appCss = "/assets/app-BJJrrjiL.css";
 const Route$5 = createRootRoute({
   head: () => ({
     meta: [
@@ -111,7 +111,7 @@ var createSsrRpc = (functionId) => {
     [TSS_SERVER_FUNCTION]: true
   });
 };
-const $$splitComponentImporter$2 = () => import("./dashboard-CsQu0nuL.js");
+const $$splitComponentImporter$2 = () => import("./dashboard-UG-95djJ.js");
 const getMeetings = createServerFn().handler(createSsrRpc("3e636e8956deab333fab4f66dc57b299c4f6d51a102ddb6522871b940d423636"));
 const Route$2 = createFileRoute("/dashboard")({
   component: lazyRouteComponent($$splitComponentImporter$2, "component"),
@@ -125,11 +125,11 @@ const Route$2 = createFileRoute("/dashboard")({
     }
   }
 });
-const $$splitComponentImporter$1 = () => import("./index-Cmn08zDb.js");
+const $$splitComponentImporter$1 = () => import("./index-Dvshxu4A.js");
 const Route$1 = createFileRoute("/")({
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./new-D2lkzWKt.js");
+const $$splitComponentImporter = () => import("./new-IgaIwls_.js");
 const Route = createFileRoute("/meetings/new")({
   component: lazyRouteComponent($$splitComponentImporter, "component")
 });

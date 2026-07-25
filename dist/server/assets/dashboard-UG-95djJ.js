@@ -1,7 +1,7 @@
 import { jsxs, jsx } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
-import { N as Nav } from "./Nav-DeODHhh8.js";
-import { R as Route } from "./router-DJcKDxp-.js";
+import { N as Nav } from "./Nav-BqsdThgz.js";
+import { R as Route } from "./router-C5w-RNeV.js";
 import "react";
 import "../server.js";
 import "node:async_hooks";

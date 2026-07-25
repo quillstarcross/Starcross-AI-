@@ -1,9 +1,9 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
 import { useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { c as createSsrRpc } from "./router-DGvdEtxf.js";
+import { c as createSsrRpc } from "./router-DJcKDxp-.js";
 import { c as createServerFn } from "../server.js";
-import { N as Nav } from "./Nav-D-bgOL9-.js";
+import { N as Nav } from "./Nav-DeODHhh8.js";
 import "node:async_hooks";
 import "h3-v2";
 import "@tanstack/router-core";

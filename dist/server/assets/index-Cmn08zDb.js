@@ -1,7 +1,8 @@
 import { jsxs, jsx, Fragment } from "react/jsx-runtime";
-import { Link } from "@tanstack/react-router";
+import { useRouter, isRedirect, Link } from "@tanstack/react-router";
+import * as React from "react";
 import { useState } from "react";
-import { c as createSsrRpc, u as useAuth } from "./router-DGvdEtxf.js";
+import { c as createSsrRpc, u as useAuth } from "./router-DJcKDxp-.js";
 import { c as createServerFn } from "../server.js";
 import "node:async_hooks";
 import "h3-v2";
@@ -11,6 +12,22 @@ import "@tanstack/history";
 import "@tanstack/router-core/ssr/client";
 import "@tanstack/router-core/ssr/server";
 import "@tanstack/react-router/ssr/server";
+function useServerFn(serverFn) {
+  const router = useRouter();
+  return React.useCallback(async (...args) => {
+    try {
+      const res = await serverFn(...args);
+      if (isRedirect(res)) throw res;
+      return res;
+    } catch (err) {
+      if (isRedirect(err)) {
+        err.options._fromLocation = router.stores.location.get();
+        return router.navigate(router.resolveRedirect(err).options);
+      }
+      throw err;
+    }
+  }, [router, serverFn]);
+}
 const submitWaitlist = createServerFn({
   method: "POST"
 }).validator((d) => d).handler(createSsrRpc("4f4d334f790652fbb831a06f304e1ac455bb800265a36c241c8f0bd2da1eabdd"));
@@ -207,16 +224,15 @@ function Waitlist() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const submitWaitlistFn = useServerFn(submitWaitlist);
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
     setLoading(true);
     setError("");
     try {
-      const result = await submitWaitlist({
-        data: {
-          email: email.trim()
-        }
+      const result = await submitWaitlistFn({
+        email: email.trim()
       });
       if (result.error) {
         throw new Error(result.error);

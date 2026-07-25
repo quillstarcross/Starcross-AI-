@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { submitWaitlist } from "~/lib/waitlist";
 import { useAuth } from "~/lib/auth-context";
@@ -598,6 +599,7 @@ function Waitlist() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const submitWaitlistFn = useServerFn(submitWaitlist);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -606,7 +608,7 @@ function Waitlist() {
     setError("");
 
     try {
-      const result = await submitWaitlist({ data: { email: email.trim() } });
+      const result = await submitWaitlistFn({ email: email.trim() });
       if (result.error) {
         throw new Error(result.error);
       }

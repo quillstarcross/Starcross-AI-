@@ -1,6 +1,6 @@
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 import { Link } from "@tanstack/react-router";
-import { u as useAuth } from "./router-DGvdEtxf.js";
+import { u as useAuth } from "./router-DJcKDxp-.js";
 import { useState, useRef, useEffect } from "react";
 function Nav() {
   const { user, loading, logout } = useAuth();

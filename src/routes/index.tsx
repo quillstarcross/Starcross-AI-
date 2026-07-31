@@ -13,7 +13,7 @@ function Home() {
     <div className="min-h-dvh overflow-x-hidden">
       <Nav />
       <Hero />
-      <SocialProof />
+      <Logos />
       <HowItWorks />
       <Features />
       <Testimonial />
@@ -25,7 +25,7 @@ function Home() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Navigation
+   Navigation — simple, confident, understated
    ═══════════════════════════════════════════════════ */
 
 function Nav() {
@@ -42,36 +42,36 @@ function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "glass border-b border-white/20 shadow-sm"
-          : "bg-transparent border-b border-transparent"
-      } dark:border-white/5`}
+          ? "glass-subtle border-b border-gray-200/50 dark:border-white/5"
+          : "border-b border-transparent"
+      }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all group-hover:scale-105 group-hover:shadow-indigo-500/40">
+        <Link to="/" className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
             D
           </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
+          <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
             Docket
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex">
+        <nav className="hidden items-center gap-8 sm:flex">
           <a
             href="#how-it-works"
-            className="rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 hover:bg-gray-100/50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5"
+            className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
           >
             How it works
           </a>
           <a
             href="#features"
-            className="rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 hover:bg-gray-100/50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5"
+            className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
           >
             Features
           </a>
           <a
             href="#pricing"
-            className="rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 hover:bg-gray-100/50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5"
+            className="text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
           >
             Pricing
           </a>
@@ -79,18 +79,18 @@ function Nav() {
 
         <div className="flex items-center gap-3">
           {loading ? (
-            <div className="h-9 w-24 animate-pulse rounded-full bg-gray-200 dark:bg-gray-800" />
+            <div className="h-9 w-20 animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800" />
           ) : user ? (
             <>
               <Link
                 to="/dashboard"
-                className="hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                className="hidden text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 sm:inline dark:text-gray-400 dark:hover:text-white"
               >
                 Dashboard
               </Link>
               <Link
                 to="/meetings/new"
-                className="rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:scale-105 active:scale-95"
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-indigo-500 active:scale-[0.98]"
               >
                 New Meeting
               </Link>
@@ -99,13 +99,13 @@ function Nav() {
             <>
               <Link
                 to="/login"
-                className="hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
+                className="hidden text-sm font-medium text-gray-500 transition-colors hover:text-gray-900 sm:inline dark:text-gray-400 dark:hover:text-white"
               >
                 Sign in
               </Link>
               <Link
                 to="/signup"
-                className="rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:scale-105 active:scale-95"
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-indigo-500 active:scale-[0.98]"
               >
                 Get started
               </Link>
@@ -118,95 +118,60 @@ function Nav() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Hero Section
+   Hero — dark, bold, split layout with product mockup
    ═══════════════════════════════════════════════════ */
 
 function Hero() {
   return (
-    <section className="relative isolate min-h-dvh flex items-center overflow-hidden">
-      {/* Animated gradient background */}
+    <section className="relative isolate overflow-hidden bg-gray-950 pb-20 pt-28 sm:pb-32 sm:pt-44">
+      {/* Subtle radial gradient behind content */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-950 dark:via-gray-950 dark:to-indigo-950"
+        className="absolute inset-0 -z-10"
         style={{
-          backgroundSize: "400% 400%",
-          animation: "gradient-shift 15s ease-in-out infinite alternate",
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99,102,241,0.15), transparent)",
         }}
       />
 
-      {/* Animated grid overlay */}
-      <div
-        className="absolute inset-0 -z-10 bg-grid-pattern animate-grid-pulse"
-      />
-
-      {/* Glow orbs */}
-      <div
-        className="hero-glow -top-20 -right-20 h-[600px] w-[600px] bg-indigo-400/25 dark:bg-indigo-600/20"
-        style={{ animationDelay: "0s" }}
-      />
-      <div
-        className="hero-glow -bottom-40 -left-40 h-[500px] w-[500px] bg-purple-400/25 dark:bg-purple-600/20"
-        style={{ animationDelay: "3s" }}
-      />
-      <div
-        className="hero-glow top-1/2 left-1/3 h-[400px] w-[400px] bg-fuchsia-300/20 dark:bg-fuchsia-600/15"
-        style={{ animationDelay: "5s" }}
-      />
-
-      <div className="mx-auto w-full max-w-7xl px-6 pt-28 pb-20 sm:pt-36 sm:pb-28">
-        <div className="flex flex-col items-center gap-16 lg:flex-row lg:items-center lg:gap-12">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
           {/* Left: text content */}
           <div className="flex-1 text-center lg:text-left">
-            {/* Badge */}
-            <div
-              className="mx-auto lg:mx-0 mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-200/60 bg-indigo-50/80 px-4 py-2 text-sm font-medium text-indigo-700 backdrop-blur-sm dark:border-indigo-800/50 dark:bg-indigo-950/60 dark:text-indigo-300 animate-fade-in-down"
-            >
-              <span className="relative flex h-2.5 w-2.5">
+            {/* Small label */}
+            <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5">
+              <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-indigo-500" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-400" />
               </span>
-              AI-powered meeting minutes — now in beta
+              <span className="text-xs font-semibold uppercase tracking-widest text-indigo-300">
+                Now in beta
+              </span>
             </div>
 
-            {/* Heading */}
-            <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight text-gray-900 sm:text-7xl lg:text-7xl xl:text-8xl dark:text-white">
-              <span className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
-                Meetings
-              </span>
+            {/* Headline */}
+            <h1 className="text-5xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-7xl">
+              Your meetings,
               <br />
-              <span className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-                shouldn't need a{" "}
-              </span>
-              <span
-                className="text-gradient animate-fade-in"
-                style={{ animationDelay: "0.3s" }}
-              >
-                note-taker
-              </span>
+              <span className="text-gradient-static">documented</span>
+              {" "}automatically.
             </h1>
 
             {/* Subtitle */}
-            <p
-              className="mt-8 max-w-xl mx-auto lg:mx-0 text-lg leading-relaxed text-gray-500 sm:text-xl dark:text-gray-400 animate-fade-in-up"
-              style={{ animationDelay: "0.4s" }}
-            >
-              Docket is an AI agent that joins your Zoom, Meet, or Teams calls,
-              captures decisions in real time, and sends polished minutes with
-              clear action items — so your team stays aligned without lifting a
-              finger.
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-gray-400 sm:text-xl lg:mx-0">
+              Docket is an AI agent that joins your calls, captures every
+              decision, and delivers polished minutes with action items — before
+              you even check your inbox.
             </p>
 
-            {/* CTA buttons */}
-            <div
-              className="mt-10 flex flex-col items-center gap-4 sm:flex-row lg:justify-start animate-fade-in-up"
-              style={{ animationDelay: "0.5s" }}
-            >
+            {/* CTA + social proof inline */}
+            <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row lg:items-start">
               <a
                 href="#waitlist"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-indigo-500/25 transition-all hover:shadow-indigo-500/40 hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-900 shadow-sm transition-all hover:bg-gray-100 active:scale-[0.98]"
               >
                 Get early access
                 <svg
-                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  className="h-4 w-4"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -219,41 +184,53 @@ function Hero() {
                   />
                 </svg>
               </a>
-              <a
-                href="#how-it-works"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-8 py-4 text-base font-semibold text-gray-700 backdrop-blur-sm transition-all hover:bg-white hover:border-gray-300 hover:shadow-lg active:scale-95 dark:border-gray-700 dark:bg-gray-900/80 dark:text-gray-300 dark:hover:bg-gray-900"
-              >
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
-                    fill="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                  />
-                  <path
-                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                  />
-                </svg>
-                See how it works
-              </a>
+
+              {/* Inline social proof */}
+              <div className="flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {["#6366f1", "#8b5cf6", "#a855f7", "#ec4899"].map(
+                    (color, i) => (
+                      <div
+                        key={i}
+                        className="flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-gray-950"
+                        style={{ background: color }}
+                      >
+                        <span className="text-[10px] font-bold text-white">
+                          {["S", "P", "M", "A"][i]}
+                        </span>
+                      </div>
+                    ),
+                  )}
+                </div>
+                <p className="text-sm text-gray-500">
+                  <span className="font-semibold text-gray-300">200+</span>{" "}
+                  teams already on Docket
+                </p>
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div className="mt-16 grid grid-cols-3 gap-8 border-t border-white/10 pt-10">
+              {[
+                { value: "10k+", label: "Meetings captured" },
+                { value: "98%", label: "Action item accuracy" },
+                { value: "2 min", label: "Average delivery time" },
+              ].map((stat) => (
+                <div key={stat.label}>
+                  <div className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1 text-xs text-gray-500">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Right: Mock UI card */}
-          <div
-            className="flex-1 animate-slide-in-right hidden lg:block"
-            style={{ animationDelay: "0.3s" }}
-          >
-            <MockMinutesCard />
+          {/* Right: Product mockup — meeting detail */}
+          <div className="hidden flex-1 lg:block">
+            <MeetingDetailMock />
           </div>
         </div>
       </div>
@@ -261,105 +238,138 @@ function Hero() {
   );
 }
 
-/* ─── Mock Minutes Card ──────────────────────────── */
+/* ─── Hero Product Mockup: Meeting Detail ────────── */
 
-function MockMinutesCard() {
+function MeetingDetailMock() {
   return (
-    <div className="relative mx-auto max-w-md">
-      {/* Card glow */}
-      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-indigo-400/20 via-purple-400/20 to-fuchsia-400/20 blur-2xl" />
+    <div className="relative mx-auto max-w-lg">
+      {/* Soft glow behind card */}
+      <div className="absolute -inset-6 rounded-3xl bg-gradient-to-br from-indigo-500/20 via-purple-500/15 to-fuchsia-500/10 blur-3xl" />
 
-      {/* Card */}
-      <div className="relative glass-card rounded-2xl p-6 shadow-2xl">
-        {/* Header bar */}
-        <div className="flex items-center gap-3 pb-4 border-b border-gray-100 dark:border-gray-700/50">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 text-xs font-bold text-white shadow-md">
-            D
+      <div className="relative rounded-2xl border border-gray-800 bg-gray-900 card-shadow-lg overflow-hidden">
+        {/* Title bar */}
+        <div className="flex items-center gap-2 border-b border-gray-800 px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <div className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
+            <div className="h-2.5 w-2.5 rounded-full bg-yellow-500/80" />
+            <div className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
           </div>
-          <div>
-            <div className="text-sm font-bold text-gray-900 dark:text-white">
-              Docket Minutes
+          <div className="ml-3 flex-1 text-center text-[11px] text-gray-500">
+            Q4 Planning Review — Docket
+          </div>
+        </div>
+
+        {/* Header */}
+        <div className="border-b border-gray-800 px-5 py-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <h3 className="text-base font-bold text-white">
+                  Q4 Planning Review
+                </h3>
+                <span className="rounded-full bg-green-500/10 px-2 py-0.5 text-[10px] font-semibold text-green-400">
+                  Completed
+                </span>
+              </div>
+              <div className="mt-2 flex items-center gap-4 text-[11px] text-gray-500">
+                <span>Oct 25, 2026</span>
+                <span>45 min</span>
+                <span>4 attendees</span>
+              </div>
             </div>
-            <div className="text-xs text-gray-400">Just now</div>
+            <div className="rounded-lg border border-gray-700 px-2.5 py-1.5">
+              <svg
+                className="h-3.5 w-3.5 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                />
+              </svg>
+            </div>
           </div>
         </div>
 
-        {/* Meeting info */}
-        <div className="mt-4">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-950 dark:text-green-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500" />
-              Completed
-            </span>
-            <span className="text-xs text-gray-400">Client Strategy Call</span>
-          </div>
-          <h3 className="mt-3 text-lg font-bold text-gray-900 dark:text-white">
-            Q4 Planning Review
-          </h3>
-          <div className="mt-2 flex items-center gap-2 text-xs text-gray-400">
-            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
-            </svg>
-            45 min · 4 attendees
+        {/* Participants */}
+        <div className="border-b border-gray-800 px-5 py-3">
+          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            Participants
+          </h4>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {["Sarah Chen", "Marcus Lee", "Jordan Park", "Alex Rivera"].map(
+              (name) => (
+                <span
+                  key={name}
+                  className="inline-flex items-center gap-1 rounded-full bg-gray-800 px-2.5 py-1 text-[11px] font-medium text-gray-300"
+                >
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-indigo-600 text-[9px] font-bold text-white">
+                    {name.charAt(0)}
+                  </span>
+                  {name}
+                </span>
+              ),
+            )}
           </div>
         </div>
 
-        {/* Summary */}
-        <div className="mt-4 space-y-2.5">
-          <div className="h-2 rounded-full bg-gray-200/70 dark:bg-gray-700/50 w-full" />
-          <div className="h-2 rounded-full bg-gray-200/70 dark:bg-gray-700/50 w-5/6" />
-          <div className="h-2 rounded-full bg-gray-200/70 dark:bg-gray-700/50 w-4/6" />
-          <div className="h-2 rounded-full bg-gray-100/50 dark:bg-gray-800/50 w-3/6" />
-        </div>
-
-        {/* Action items */}
-        <div className="mt-5 space-y-2">
-          <div className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        {/* Action Items */}
+        <div className="px-5 py-4">
+          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
             Action Items
-          </div>
-          <div className="flex items-start gap-2.5">
-            <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
-              <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} />
-              </svg>
-            </div>
-            <div>
-              <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                Draft Q4 budget proposal
+          </h4>
+          <div className="mt-3 space-y-2.5">
+            {[
+              { task: "Draft Q4 budget proposal", owner: "Sarah Chen", pri: "high" },
+              { task: "Schedule engineering follow-up", owner: "Marcus Lee", pri: "medium" },
+              { task: "Update client roadmap deck", owner: "Jordan Park", pri: "low" },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-2.5 rounded-lg border border-gray-800 p-2.5"
+              >
+                <div className="mt-0.5 h-3.5 w-3.5 rounded border border-gray-600 flex-shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-[12px] font-medium text-gray-200">
+                    {item.task}
+                  </p>
+                  <div className="mt-1 flex items-center gap-2">
+                    <span className="text-[10px] text-gray-500">
+                      {item.owner}
+                    </span>
+                    <span
+                      className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${
+                        item.pri === "high"
+                          ? "bg-red-500/10 text-red-400"
+                          : item.pri === "low"
+                            ? "bg-gray-700 text-gray-400"
+                            : "bg-yellow-500/10 text-yellow-400"
+                      }`}
+                    >
+                      {item.pri}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="text-xs text-gray-400">
-                Sarah Chen · Oct 25
-              </div>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400">
-              <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} />
-              </svg>
-            </div>
-            <div>
-              <div className="text-sm font-medium text-gray-800 dark:text-gray-200">
-                Schedule follow-up with engineering
-              </div>
-              <div className="text-xs text-gray-400">
-                Marcus Lee · Oct 22
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-5 flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-700/50">
-          <div className="flex -space-x-1.5">
-            <div className="h-6 w-6 rounded-full bg-indigo-200 ring-2 ring-white dark:ring-gray-800 flex items-center justify-center text-[10px] font-bold text-indigo-600">S</div>
-            <div className="h-6 w-6 rounded-full bg-purple-200 ring-2 ring-white dark:ring-gray-800 flex items-center justify-center text-[10px] font-bold text-purple-600">M</div>
-            <div className="h-6 w-6 rounded-full bg-fuchsia-200 ring-2 ring-white dark:ring-gray-800 flex items-center justify-center text-[10px] font-bold text-fuchsia-600">J</div>
-            <div className="h-6 w-6 rounded-full bg-gray-200 ring-2 ring-white dark:ring-gray-800 flex items-center justify-center text-[10px] font-bold text-gray-500">+1</div>
+        {/* Minutes preview */}
+        <div className="border-t border-gray-800 px-5 py-4">
+          <h4 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            Minutes
+          </h4>
+          <div className="mt-3 space-y-2">
+            <div className="h-1.5 w-full rounded-full bg-gray-800" />
+            <div className="h-1.5 w-5/6 rounded-full bg-gray-800" />
+            <div className="h-1.5 w-4/6 rounded-full bg-gray-800" />
+            <div className="h-1.5 w-3/6 rounded-full bg-gray-800" />
           </div>
-          <span className="text-xs text-gray-400">
-            Sent to all attendees
-          </span>
         </div>
       </div>
     </div>
@@ -367,37 +377,40 @@ function MockMinutesCard() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Social Proof
+   Logos — subtle, confident brand bar
    ═══════════════════════════════════════════════════ */
 
-function SocialProof() {
-  const logos = [
-    { name: "Stratos", letter: "S", color: "from-indigo-500 to-blue-600" },
-    { name: "Pioneer", letter: "P", color: "from-purple-500 to-fuchsia-600" },
-    { name: "Meridian", letter: "M", color: "from-violet-500 to-purple-600" },
-    { name: "Atlas", letter: "A", color: "from-blue-500 to-cyan-600" },
-    { name: "Craft", letter: "C", color: "from-fuchsia-500 to-pink-600" },
-  ];
-
+function Logos() {
   return (
-    <section className="border-y border-gray-100 bg-white/50 py-12 dark:border-gray-800 dark:bg-gray-950/50">
+    <section className="border-b border-gray-100 bg-white py-10 dark:border-gray-800 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">
-          Trusted by consulting teams at
-        </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-          {logos.map((logo) => (
-            <div key={logo.name} className="flex items-center gap-3 group">
+        <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
+          {["Stratos", "Pioneer", "Meridian", "Atlas", "Craft"].map(
+            (name, i) => (
               <div
-                className={`flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br ${logo.color} text-sm font-bold text-white shadow-md transition-all group-hover:scale-110 group-hover:shadow-lg`}
+                key={name}
+                className="flex items-center gap-3 text-sm font-semibold text-gray-300 dark:text-gray-600"
               >
-                {logo.letter}
+                <div
+                  className="flex h-8 w-8 items-center justify-center rounded-lg opacity-50"
+                  style={{
+                    background: [
+                      "linear-gradient(135deg, #6366f1, #4f46e5)",
+                      "linear-gradient(135deg, #a855f7, #7c3aed)",
+                      "linear-gradient(135deg, #8b5cf6, #6d28d9)",
+                      "linear-gradient(135deg, #6366f1, #3b82f6)",
+                      "linear-gradient(135deg, #ec4899, #db2777)",
+                    ][i],
+                  }}
+                >
+                  <span className="text-xs font-bold text-white">
+                    {name.charAt(0)}
+                  </span>
+                </div>
+                {name}
               </div>
-              <span className="text-sm font-semibold text-gray-400 transition-colors group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300">
-                {logo.name}
-              </span>
-            </div>
-          ))}
+            ),
+          )}
         </div>
       </div>
     </section>
@@ -405,84 +418,89 @@ function SocialProof() {
 }
 
 /* ═══════════════════════════════════════════════════
-   How It Works
+   How It Works — visual, product mockups, three columns
    ═══════════════════════════════════════════════════ */
-
-const steps = [
-  {
-    number: "01",
-    title: "Connect your calendar",
-    description:
-      "Link your Google or Microsoft calendar with one click. Docket reads your meeting schedule and knows exactly which calls to join.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
-  },
-  {
-    number: "02",
-    title: "Docket joins your meetings",
-    description:
-      "At the scheduled time, Docket automatically joins via Zoom, Google Meet, or Teams. It listens, captures key points, and tracks decisions.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
-  },
-  {
-    number: "03",
-    title: "Get polished minutes instantly",
-    description:
-      "Minutes after the meeting ends, attendees receive clean, organized notes with action items and owners — ready to forward to stakeholders.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
-  },
-];
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-white dark:bg-gray-950" />
-
-      <div className="relative mx-auto max-w-7xl px-6">
+    <section
+      id="how-it-works"
+      className="relative py-24 sm:py-32 bg-white dark:bg-gray-950"
+    >
+      <div className="mx-auto max-w-7xl px-6">
         {/* Section header */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/60 px-4 py-1.5 text-sm font-semibold text-indigo-700 backdrop-blur-sm dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-            </svg>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-500 dark:text-indigo-400">
             How it works
-          </span>
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
-            Three steps to{" "}
-            <span className="text-gradient">meeting clarity</span>
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-gray-500 dark:text-gray-400">
-            Set it up once. Docket handles the rest — from calendar to inbox.
           </p>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-5xl dark:text-white">
+            From calendar invite to
+            <br />
+            <span className="text-gradient-static">polished minutes</span> in
+            three steps.
+          </h2>
         </div>
 
-        {/* Steps with timeline */}
-        <div className="mt-20">
-          {/* Desktop timeline */}
-          <div className="relative hidden lg:block">
-            <div className="timeline-line absolute left-1/2 top-0 h-full -translate-x-1/2" />
-            {steps.map((step, i) => (
-              <StepRow key={step.number} step={step} index={i} />
-            ))}
+        {/* Three step columns with mockups */}
+        <div className="mt-20 grid gap-10 lg:grid-cols-3">
+          {/* Step 1: Connect Calendar */}
+          <div className="group">
+            <CalendarMock />
+            <div className="mt-6 flex items-start gap-4">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-sm font-bold text-indigo-600 dark:bg-indigo-900/60 dark:text-indigo-400">
+                1
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  Connect your calendar
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                  Link Google or Microsoft Calendar in one click. Docket
+                  automatically discovers your meetings and joins at the
+                  scheduled time.
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Mobile stack */}
-          <div className="flex flex-col gap-8 lg:hidden">
-            {steps.map((step, i) => (
-              <MobileStep key={step.number} step={step} index={i} />
-            ))}
+          {/* Step 2: Docket Joins */}
+          <div className="group">
+            <JoiningMock />
+            <div className="mt-6 flex items-start gap-4">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-purple-100 text-sm font-bold text-purple-600 dark:bg-purple-900/60 dark:text-purple-400">
+                2
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  Docket joins and listens
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                  At meeting time, Docket joins Zoom, Meet, or Teams
+                  automatically. It captures every decision and tracks who said
+                  what.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Step 3: Minutes Delivered */}
+          <div className="group">
+            <DeliveryMock />
+            <div className="mt-6 flex items-start gap-4">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-fuchsia-100 text-sm font-bold text-fuchsia-600 dark:bg-fuchsia-900/60 dark:text-fuchsia-400">
+                3
+              </span>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                  Minutes arrive in your inbox
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                  Within minutes, all attendees receive polished, structured
+                  notes with action items and owners. Ready to forward to
+                  stakeholders.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -490,62 +508,178 @@ function HowItWorks() {
   );
 }
 
-function StepRow({ step, index }: { step: (typeof steps)[number]; index: number }) {
-  const isRight = index % 2 === 1;
+/* ─── Step 1 Mock: Calendar ──────────────────────── */
+
+function CalendarMock() {
   return (
-    <div className={`relative flex items-center ${isRight ? "flex-row-reverse" : ""} mb-16 last:mb-0`}>
-      {/* Content card */}
-      <div className={`w-[42%] ${isRight ? "text-right pr-16" : "pl-16"}`}>
-        <div className="glass-card rounded-2xl p-8 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
-          <div className={`flex items-center gap-4 ${isRight ? "flex-row-reverse" : ""}`}>
-            <span className="text-6xl font-black text-indigo-100/80 dark:text-indigo-950 select-none">
-              {step.number}
-            </span>
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25">
-              {step.icon}
-            </div>
-          </div>
-          <h3 className={`mt-5 text-xl font-bold text-gray-900 dark:text-white ${isRight ? "text-right" : ""}`}>
-            {step.title}
-          </h3>
-          <p className={`mt-2 text-gray-500 dark:text-gray-400 leading-relaxed ${isRight ? "text-right" : ""}`}>
-            {step.description}
-          </p>
+    <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white card-shadow dark:border-gray-800 dark:bg-gray-900">
+      {/* Calendar header */}
+      <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 dark:border-gray-800">
+        <span className="text-sm font-semibold text-gray-900 dark:text-white">
+          October 2026
+        </span>
+        <div className="flex gap-1">
+          <svg
+            className="h-4 w-4 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M15 19l-7-7 7-7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+            />
+          </svg>
+          <svg
+            className="h-4 w-4 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M9 5l7 7-7 7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+            />
+          </svg>
         </div>
       </div>
-
-      {/* Timeline dot */}
-      <div className="timeline-dot absolute left-1/2 -translate-x-1/2" />
-
-      {/* Empty spacer */}
-      <div className="w-[42%]" />
+      {/* Day grid */}
+      <div className="grid grid-cols-7 gap-px bg-gray-100 text-center dark:bg-gray-800">
+        {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
+          <div
+            key={d}
+            className="bg-white py-1.5 text-[10px] font-semibold text-gray-400 dark:bg-gray-900"
+          >
+            {d}
+          </div>
+        ))}
+        {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => {
+          const hasEvent = [12, 15, 19, 25].includes(day);
+          return (
+            <div
+              key={day}
+              className={`relative bg-white py-1.5 text-xs dark:bg-gray-900 ${
+                day === 25
+                  ? "font-bold text-indigo-600 dark:text-indigo-400"
+                  : "text-gray-600 dark:text-gray-400"
+              }`}
+            >
+              {day}
+              {hasEvent && (
+                <span className="absolute bottom-1 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-indigo-500" />
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {/* Connected badge */}
+      <div className="flex items-center gap-2 border-t border-gray-100 px-4 py-2.5 dark:border-gray-800">
+        <span className="h-2 w-2 rounded-full bg-green-500" />
+        <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400">
+          Google Calendar connected
+        </span>
+      </div>
     </div>
   );
 }
 
-function MobileStep({ step, index }: { step: (typeof steps)[number]; index: number }) {
+/* ─── Step 2 Mock: Docket Joining ────────────────── */
+
+function JoiningMock() {
   return (
-    <div className="glass-card rounded-2xl p-6 relative">
-      <div className="flex items-start gap-5">
-        {/* Step circle with connector */}
-        <div className="relative flex flex-col items-center">
-          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25 z-10">
-            {step.icon}
-          </div>
-          {index < steps.length - 1 && (
-            <div className="w-0.5 h-10 bg-gradient-to-b from-indigo-400 to-transparent mt-2" />
-          )}
+    <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white card-shadow dark:border-gray-800 dark:bg-gray-900">
+      {/* Zoom-like header */}
+      <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-2.5 dark:border-gray-800">
+        <div className="flex gap-1.5">
+          <div className="h-2.5 w-2.5 rounded-full bg-red-400" />
+          <div className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+          <div className="h-2.5 w-2.5 rounded-full bg-green-400" />
         </div>
-        <div className="flex-1 pt-1">
-          <span className="text-sm font-bold text-indigo-500 dark:text-indigo-400">
-            Step {step.number}
-          </span>
-          <h3 className="mt-1 text-xl font-bold text-gray-900 dark:text-white">
-            {step.title}
-          </h3>
-          <p className="mt-2 text-gray-500 dark:text-gray-400 leading-relaxed">
-            {step.description}
-          </p>
+        <span className="text-[11px] font-medium text-gray-400">
+          Q4 Planning Review · 4 participants
+        </span>
+      </div>
+      {/* Transcript capture */}
+      <div className="space-y-3 px-4 py-4">
+        <div className="flex items-start gap-2.5">
+          <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[9px] font-bold text-indigo-600 dark:bg-indigo-900/60 dark:text-indigo-400">
+            D
+          </div>
+          <div className="rounded-lg rounded-tl-sm bg-gray-50 px-3 py-2 dark:bg-gray-800">
+            <p className="text-[11px] leading-relaxed text-gray-700 dark:text-gray-300">
+              Alice proposes Q4 budget of $2.4M across three workstreams.
+              Engineering needs 40% allocation.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-2.5">
+          <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[9px] font-bold text-indigo-600 dark:bg-indigo-900/60 dark:text-indigo-400">
+            D
+          </div>
+          <div className="rounded-lg rounded-tl-sm bg-gray-50 px-3 py-2 dark:bg-gray-800">
+            <p className="text-[11px] leading-relaxed text-gray-700 dark:text-gray-300">
+              Bob commits to delivering updated roadmap by Nov 1. Sarah will
+              draft budget proposal by Oct 30.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-2 text-[10px] text-gray-400">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse" />
+          Capturing live...
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Step 3 Mock: Delivery ──────────────────────── */
+
+function DeliveryMock() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border border-gray-200 bg-white card-shadow dark:border-gray-800 dark:bg-gray-900">
+      {/* Email header */}
+      <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-800">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-[9px] font-bold text-white">
+            D
+          </div>
+          <div>
+            <div className="text-[11px] font-semibold text-gray-900 dark:text-white">
+              Docket Minutes
+            </div>
+            <div className="text-[10px] text-gray-400">
+              to: team@stratos.co · Just now
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* Email body */}
+      <div className="px-4 py-3">
+        <p className="text-[11px] font-semibold text-gray-900 dark:text-white">
+          Minutes: Q4 Planning Review
+        </p>
+        <div className="mt-2 space-y-2">
+          <div className="rounded-lg border border-green-200 bg-green-50/50 px-3 py-2 dark:border-green-900 dark:bg-green-950/30">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-green-700 dark:text-green-400">
+              Key Decision
+            </p>
+            <p className="mt-0.5 text-[11px] text-gray-700 dark:text-gray-300">
+              Q4 budget set at $2.4M with 40% engineering allocation
+            </p>
+          </div>
+          <div className="rounded-lg border border-amber-200 bg-amber-50/50 px-3 py-2 dark:border-amber-900 dark:bg-amber-950/30">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+              Action Items
+            </p>
+            <ul className="mt-1 space-y-0.5 text-[11px] text-gray-700 dark:text-gray-300">
+              <li>· Sarah: Draft Q4 budget by Oct 30</li>
+              <li>· Bob: Updated roadmap by Nov 1</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -553,112 +687,77 @@ function MobileStep({ step, index }: { step: (typeof steps)[number]; index: numb
 }
 
 /* ═══════════════════════════════════════════════════
-   Features
+   Features — numbered, bold, two-column layout
    ═══════════════════════════════════════════════════ */
 
 const features = [
   {
-    title: "Auto-joins Zoom, Meet & Teams",
-    description:
-      "Docket connects to your calendar and joins meetings on any major platform. No invite links, no manual entry — just seamless attendance.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-        <path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "01",
+    title: "Joins every major platform",
+    body: "Zoom, Google Meet, Microsoft Teams — Docket works wherever your meetings happen. No plugins, no bots to configure.",
   },
   {
-    title: "Real-time note capture",
-    description:
-      "Docket listens and transcribes throughout the meeting, capturing decisions, key discussion points, and important context as they happen.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M19.114 5.636a2 2 0 010 2.828l-9.9 9.9-4.243 1.414 1.414-4.242 9.9-9.9a2 2 0 012.828 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-        <path d="M16.5 6.5l2-2" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "02",
+    title: "Real-time transcription and capture",
+    body: "Docket listens throughout the call, identifying decisions, questions, and commitments as they happen — not after the fact.",
   },
   {
-    title: "AI-generated minutes",
-    description:
-      "Raw notes become polished, structured minutes with executive summaries, discussion highlights, and clear next steps — no editing required.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "03",
+    title: "AI-structured minutes",
+    body: "Raw transcription becomes polished, organized minutes with executive summaries, discussion highlights, and clear next steps.",
   },
   {
-    title: "Action item tracking",
-    description:
-      "Every decision and task becomes a tracked action item with an owner and deadline. Follow up without chasing down what was agreed.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "04",
+    title: "Action items with owners and deadlines",
+    body: "Every task gets an owner, a priority level, and a due date. No more 'who was supposed to do that?' after the meeting.",
   },
   {
-    title: "Instant distribution",
-    description:
-      "Minutes are automatically emailed to all attendees within minutes of the meeting ending. No one misses a follow-up because they weren't CC'd.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "05",
+    title: "Instant email distribution",
+    body: "Minutes land in every attendee's inbox within two minutes of the meeting ending. No one gets left off the thread.",
   },
   {
-    title: "CRM & webhook integrations",
-    description:
-      "Connect Docket to your CRM, Slack, Notion, or any webhook endpoint. Minutes and action items flow into your existing workflows automatically.",
-    icon: (
-      <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-      </svg>
-    ),
+    num: "06",
+    title: "Integrates with your stack",
+    body: "Push action items to Slack, Notion, Linear, or any webhook endpoint. Minutes flow into your existing workflows automatically.",
   },
 ];
 
 function Features() {
   return (
-    <section id="features" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Subtle background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-indigo-50/20 to-white dark:from-gray-950 dark:via-indigo-950/10 dark:to-gray-950" />
-
-      <div className="relative mx-auto max-w-7xl px-6">
+    <section
+      id="features"
+      className="relative py-24 sm:py-32 bg-gray-50/50 dark:bg-gray-900/50"
+    >
+      <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/60 px-4 py-1.5 text-sm font-semibold text-indigo-700 backdrop-blur-sm dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-            </svg>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-500 dark:text-indigo-400">
             Features
-          </span>
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
-            Everything you need to{" "}
-            <span className="text-gradient">reclaim your meetings</span>
+          </p>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+            Everything built for{" "}
+            <span className="text-gradient-static">teams that ship</span>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-gray-500 dark:text-gray-400">
-            Docket handles the full meeting lifecycle — from joining to
-            distributing — so your team can focus on the conversation.
+          <p className="mt-4 text-lg text-gray-500 dark:text-gray-400">
+            Docket handles the full meeting lifecycle so your team can focus on
+            the work that matters.
           </p>
         </div>
 
-        <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
+        <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-gray-800 dark:bg-gray-800">
+          {features.map((f) => (
             <div
-              key={feature.title}
-              className="group glass-card rounded-2xl p-8 transition-all duration-300 hover:scale-[1.03] hover:shadow-xl"
+              key={f.num}
+              className="group bg-white p-8 transition-colors hover:bg-gray-50/50 dark:bg-gray-950 dark:hover:bg-gray-900/80"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 text-indigo-600 dark:text-indigo-400 ring-1 ring-indigo-500/20 transition-all group-hover:from-indigo-500 group-hover:to-purple-600 group-hover:text-white group-hover:shadow-lg group-hover:shadow-indigo-500/25 group-hover:ring-0">
-                {feature.icon}
-              </div>
-              <h3 className="mt-6 text-lg font-bold text-gray-900 dark:text-white">
-                {feature.title}
+              <span className="text-xs font-bold text-indigo-500 dark:text-indigo-400">
+                {f.num}
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-gray-900 dark:text-white">
+                {f.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-                {feature.description}
+              <p className="mt-2 text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+                {f.body}
               </p>
             </div>
           ))}
@@ -669,37 +768,53 @@ function Features() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Testimonial
+   Testimonial — dark gradient, refined
    ═══════════════════════════════════════════════════ */
 
 function Testimonial() {
   return (
-    <section className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600" />
-      <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+    <section className="relative overflow-hidden bg-gray-950 py-24 sm:py-32">
+      {/* Subtle radial gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(99,102,241,0.08), transparent)",
+        }}
+      />
 
       <div className="relative mx-auto max-w-4xl px-6 text-center">
-        <div className="inline-flex items-center gap-1 mb-8">
+        <div className="inline-flex gap-1 mb-10">
           {[1, 2, 3, 4, 5].map((i) => (
-            <svg key={i} className="h-5 w-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
+            <svg
+              key={i}
+              className="h-5 w-5 text-indigo-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
             </svg>
           ))}
         </div>
 
-        <blockquote className="text-2xl font-medium leading-relaxed text-white sm:text-3xl lg:text-4xl">
-          "Docket has transformed how our consulting team captures client commitments.
-          We used to spend hours writing up meeting notes — now it just happens.
-          Our clients love the instant follow-ups with clear action items."
+        <blockquote>
+          <p className="text-2xl font-medium leading-relaxed text-white sm:text-3xl lg:text-4xl">
+            "Docket transformed how our consulting team captures client
+            commitments. What used to take hours of writing and editing now
+            happens automatically. Our clients consistently remark on the
+            quality and speed of our follow-up."
+          </p>
         </blockquote>
 
-        <div className="mt-10 flex items-center justify-center gap-4">
-          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-white/30 to-white/10 ring-2 ring-white/20 flex items-center justify-center text-lg font-bold text-white">
+        <div className="mt-10 flex items-center justify-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-sm font-bold text-white ring-1 ring-white/20">
             R
           </div>
           <div className="text-left">
-            <div className="font-semibold text-white">Rachel Kim</div>
-            <div className="text-sm text-indigo-200">Managing Partner, Stratos Consulting</div>
+            <div className="text-sm font-semibold text-white">Rachel Kim</div>
+            <div className="text-xs text-gray-400">
+              Managing Partner, Stratos Consulting
+            </div>
           </div>
         </div>
       </div>
@@ -708,7 +823,7 @@ function Testimonial() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Pricing
+   Pricing — clean three-column grid
    ═══════════════════════════════════════════════════ */
 
 const plans = [
@@ -716,29 +831,26 @@ const plans = [
     name: "Starter",
     price: "$29",
     period: "/user/month",
-    description: "Perfect for small teams getting started with AI meeting notes.",
+    desc: "For small teams getting started with AI meeting notes.",
     features: [
       "Up to 5 users",
       "Auto-join Zoom, Meet & Teams",
-      "AI-generated meeting minutes",
+      "AI-generated minutes",
       "Action item extraction",
       "Email distribution",
-      "Standard support",
     ],
     cta: "Get started",
-    featured: false,
   },
   {
     name: "Team",
     price: "$199",
     period: "/month",
-    description: "For growing teams that need integrations and advanced features.",
+    desc: "For growing teams that need integrations and scale.",
     features: [
       "Up to 10 users",
       "Everything in Starter",
       "CRM integrations",
       "Webhook integrations",
-      "Custom branding",
       "Priority support",
     ],
     cta: "Start free trial",
@@ -748,100 +860,77 @@ const plans = [
     name: "Business",
     price: "Custom",
     period: "",
-    description: "For organizations with enterprise-grade requirements.",
+    desc: "For organizations with enterprise requirements.",
     features: [
       "Unlimited users",
       "Everything in Team",
       "SSO / SAML",
       "Dedicated AI fine-tuning",
-      "Custom data retention",
-      "Dedicated account manager",
+      "Account manager",
     ],
     cta: "Contact sales",
-    featured: false,
   },
 ];
 
 function Pricing() {
   return (
-    <section id="pricing" className="relative py-24 sm:py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-white dark:bg-gray-950" />
-
-      <div className="relative mx-auto max-w-7xl px-6">
+    <section id="pricing" className="relative bg-white py-24 sm:py-32 dark:bg-gray-950">
+      <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/60 px-4 py-1.5 text-sm font-semibold text-indigo-700 backdrop-blur-sm dark:border-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-300">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-            </svg>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-500 dark:text-indigo-400">
             Pricing
-          </span>
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl dark:text-white">
+          </p>
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
             Simple,{" "}
-            <span className="text-gradient">transparent pricing</span>
+            <span className="text-gradient-static">transparent</span> pricing
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-gray-500 dark:text-gray-400">
-            Start small and scale as your team grows. No hidden fees, no surprises.
+          <p className="mt-4 text-lg text-gray-500 dark:text-gray-400">
+            Start small and scale. No hidden fees, no surprises.
           </p>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-3">
+        <div className="mt-20 grid gap-6 lg:grid-cols-3">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative flex flex-col rounded-2xl p-8 transition-all duration-300 hover:scale-[1.02] ${
+              className={`relative flex flex-col rounded-2xl border p-8 transition-all ${
                 plan.featured
-                  ? "bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 text-white shadow-2xl shadow-indigo-500/30 scale-[1.03] hover:scale-[1.05]"
-                  : "glass-card hover:shadow-xl"
+                  ? "border-indigo-200 bg-indigo-50/30 shadow-lg dark:border-indigo-800 dark:bg-indigo-950/20"
+                  : "border-gray-200 bg-white hover:border-gray-300 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-700"
               }`}
             >
               {plan.featured && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-white/20 backdrop-blur-sm px-5 py-1.5 text-xs font-bold text-white border border-white/30">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-indigo-600 px-4 py-1 text-[11px] font-bold text-white">
                   Most popular
                 </span>
               )}
-
               <h3
                 className={`text-lg font-bold ${
-                  plan.featured ? "text-white" : "text-gray-900 dark:text-white"
+                  plan.featured
+                    ? "text-indigo-700 dark:text-indigo-300"
+                    : "text-gray-900 dark:text-white"
                 }`}
               >
                 {plan.name}
               </h3>
-
-              <div className="mt-5 flex items-baseline gap-1.5">
-                <span
-                  className={`text-5xl font-extrabold tracking-tight ${
-                    plan.featured ? "text-white" : "text-gray-900 dark:text-white"
-                  }`}
-                >
+              <div className="mt-5 flex items-baseline gap-1">
+                <span className="text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                   {plan.price}
                 </span>
                 {plan.period && (
-                  <span
-                    className={`text-sm ${
-                      plan.featured ? "text-indigo-100" : "text-gray-400 dark:text-gray-500"
-                    }`}
-                  >
+                  <span className="text-sm text-gray-400 dark:text-gray-500">
                     {plan.period}
                   </span>
                 )}
               </div>
-
-              <p
-                className={`mt-3 text-sm leading-relaxed ${
-                  plan.featured ? "text-indigo-100" : "text-gray-500 dark:text-gray-400"
-                }`}
-              >
-                {plan.description}
+              <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                {plan.desc}
               </p>
-
-              <ul className="mt-8 flex-1 space-y-3.5">
+              <ul className="mt-8 flex-1 space-y-3">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-sm">
+                  <li key={f} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
                     <svg
-                      className={`h-4 w-4 flex-shrink-0 ${
-                        plan.featured ? "text-indigo-200" : "text-indigo-500"
-                      }`}
+                      className="h-4 w-4 flex-shrink-0 text-indigo-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -853,23 +942,16 @@ function Pricing() {
                         strokeWidth={2}
                       />
                     </svg>
-                    <span
-                      className={
-                        plan.featured ? "text-indigo-50" : "text-gray-600 dark:text-gray-300"
-                      }
-                    >
-                      {f}
-                    </span>
+                    {f}
                   </li>
                 ))}
               </ul>
-
               <a
                 href="#waitlist"
-                className={`mt-10 inline-flex items-center justify-center rounded-full px-8 py-3.5 text-sm font-semibold transition-all active:scale-95 ${
+                className={`mt-10 inline-flex items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98] ${
                   plan.featured
-                    ? "bg-white text-indigo-700 shadow-lg hover:bg-indigo-50 hover:shadow-xl"
-                    : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
+                    ? "bg-indigo-600 text-white hover:bg-indigo-500 shadow-sm"
+                    : "border border-gray-200 text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
                 }`}
               >
                 {plan.cta}
@@ -883,7 +965,7 @@ function Pricing() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Waitlist
+   Waitlist — dark bookend
    ═══════════════════════════════════════════════════ */
 
 function Waitlist() {
@@ -907,7 +989,9 @@ function Waitlist() {
       setSubmitted(true);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Something went wrong. Please try again.",
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -915,41 +999,31 @@ function Waitlist() {
   };
 
   return (
-    <section id="waitlist" className="relative py-24 sm:py-32 overflow-hidden">
-      {/* Animated bg */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600" />
+    <section id="waitlist" className="relative overflow-hidden bg-gray-950 py-24 sm:py-32">
+      {/* Subtle gradient accent */}
       <div
-        className="absolute inset-0 bg-grid-pattern opacity-10"
+        className="absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
+          background:
+            "radial-gradient(ellipse 80% 50% at 50% 100%, rgba(99,102,241,0.12), transparent)",
         }}
       />
 
-      {/* Glow orbs */}
-      <div className="absolute -top-40 -right-40 h-[400px] w-[400px] rounded-full bg-white/5 blur-3xl" />
-      <div className="absolute -bottom-40 -left-40 h-[400px] w-[400px] rounded-full bg-fuchsia-400/10 blur-3xl" />
-
       <div className="relative mx-auto max-w-2xl px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-sm font-semibold text-white">
-          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} />
-          </svg>
-          Launching soon
-        </span>
-
-        <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Get early access to Docket
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-400">
+          Get early access
+        </p>
+        <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Ready to reclaim your meetings?
         </h2>
-        <p className="mt-5 text-lg leading-relaxed text-indigo-100">
-          Be the first to try Docket. Join the waitlist and we'll notify you when we launch.
+        <p className="mt-4 text-lg text-gray-400">
+          Join the waitlist and be the first to know when Docket launches.
         </p>
 
         {submitted ? (
-          <div className="mt-12 rounded-2xl border border-white/20 bg-white/10 p-10 backdrop-blur-sm">
+          <div className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-10 backdrop-blur-sm">
             <svg
-              className="mx-auto h-14 w-14 text-indigo-200"
+              className="mx-auto h-12 w-12 text-indigo-400"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -961,9 +1035,11 @@ function Waitlist() {
                 strokeWidth={1.5}
               />
             </svg>
-            <p className="mt-5 text-2xl font-bold text-white">You're on the list!</p>
-            <p className="mt-2 text-indigo-100">
-              We'll keep you posted on launch updates. Thanks for your interest in Docket.
+            <p className="mt-4 text-2xl font-bold text-white">
+              You're on the list!
+            </p>
+            <p className="mt-2 text-gray-400">
+              We'll keep you posted. Thanks for your interest in Docket.
             </p>
           </div>
         ) : (
@@ -978,25 +1054,30 @@ function Waitlist() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={loading}
-              className="flex-1 rounded-full border border-white/20 bg-white/10 px-6 py-4 text-white placeholder-indigo-200/70 backdrop-blur-sm transition-all focus:border-white/40 focus:outline-none focus:ring-2 focus:ring-white/20 disabled:opacity-50"
+              className="flex-1 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-gray-500 backdrop-blur-sm transition-all focus:border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={loading}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-indigo-700 shadow-xl transition-all hover:bg-indigo-50 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition-all hover:bg-gray-100 active:scale-[0.98] disabled:opacity-50"
             >
-              {loading ? "Submitting..." : "Join the waitlist"}
+              {loading ? "Joining..." : "Join waitlist"}
               <svg
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                className="h-4 w-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
+                <path
+                  d="M5 12h14M12 5l7 7-7 7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                />
               </svg>
             </button>
             {error && (
-              <p className="mt-3 text-sm text-indigo-200">{error}</p>
+              <p className="mt-3 text-sm text-red-400">{error}</p>
             )}
           </form>
         )}
@@ -1006,59 +1087,41 @@ function Waitlist() {
 }
 
 /* ═══════════════════════════════════════════════════
-   Footer
+   Footer — clean, minimal
    ═══════════════════════════════════════════════════ */
 
 function Footer() {
-  const footerLinks = {
+  const links = {
     Product: ["Features", "Pricing", "Integrations", "Changelog"],
     Company: ["About", "Blog", "Careers", "Contact"],
-    Legal: ["Privacy Policy", "Terms of Service", "Cookie Policy"],
-    Resources: ["Help Center", "API Docs", "Status", "Community"],
+    Legal: ["Privacy Policy", "Terms of Service"],
   };
 
   return (
-    <footer className="relative border-t border-gray-100 bg-white py-20 dark:border-gray-800 dark:bg-gray-950">
+    <footer className="border-t border-gray-100 bg-white py-16 dark:border-gray-800 dark:bg-gray-950">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-6">
-          {/* Brand column */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-sm font-bold text-white shadow-lg shadow-indigo-500/25 transition-all group-hover:scale-105">
+            <Link to="/" className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
                 D
               </div>
-              <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">
+              <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
                 Docket
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-              AI-powered meeting minutes for consulting teams and agencies.
-              Never lose a decision or drop a follow-up again.
+              AI-powered meeting minutes for teams that value clarity and
+              accountability.
             </p>
-            <div className="mt-6 flex items-center gap-4">
-              {["twitter", "linkedin", "github"].map((social) => (
-                <a
-                  key={social}
-                  href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-gray-100 text-gray-400 transition-all hover:bg-indigo-50 hover:text-indigo-600 dark:bg-gray-800 dark:text-gray-500 dark:hover:bg-indigo-950 dark:hover:text-indigo-400"
-                  aria-label={social}
-                >
-                  <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                  </svg>
-                </a>
-              ))}
-            </div>
           </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-900 dark:text-white">
-                {category}
+          {Object.entries(links).map(([cat, items]) => (
+            <div key={cat}>
+              <h4 className="text-xs font-bold uppercase tracking-[0.15em] text-gray-900 dark:text-white">
+                {cat}
               </h4>
-              <ul className="mt-5 space-y-3">
-                {links.map((link) => (
+              <ul className="mt-4 space-y-2.5">
+                {items.map((link) => (
                   <li key={link}>
                     <a
                       href="#"
@@ -1072,8 +1135,7 @@ function Footer() {
             </div>
           ))}
         </div>
-
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gray-100 pt-8 dark:border-gray-800 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-100 pt-8 dark:border-gray-800 sm:flex-row">
           <p className="text-sm text-gray-400 dark:text-gray-500">
             &copy; {new Date().getFullYear()} Docket. All rights reserved.
           </p>
